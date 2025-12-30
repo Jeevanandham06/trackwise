@@ -1,0 +1,456 @@
+/* ========== CSS VARIABLES ========== */
+:root {
+  /* Primary colors */
+  --primary-color: #2196F3;
+  --primary-light: #64B5F6;
+  --primary-dark: #1976D2;
+  
+  /* Secondary colors */
+  --secondary-color: #4CAF50;
+  --secondary-light: #81C784;
+  --secondary-dark: #388E3C;
+  
+  /* Text colors */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --text-on-primary: #FFFFFF;
+  
+  /* Background colors */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-tertiary: #E0E0E0;
+  
+  /* Border & Shadow */
+  --border-color: #E0E0E0;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+  
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Z-index layers */
+  --z-index-base: 1;
+  --z-index-dropdown: 1000;
+  --z-index-modal: 1050;
+  --z-index-tooltip: 1070;
+  
+  /* Transitions */
+  --transition: 300ms ease;
+}
+
+[data-theme="dark"] {
+  --primary-color: #64B5F6;
+  --secondary-color: #81C784;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #404040;
+  --border-color: #404040;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== RESET & BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: var(--transition);
+  overflow-x: hidden;
+}
+
+/* ========== APP LAYOUT ========== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  margin-left: 250px;
+  transition: var(--transition);
+  min-width: 0; /* Fix for flex child overflow */
+}
+
+.main-content.collapsed {
+  margin-left: 80px;
+}
+
+/* ========== CRITICAL LAYOUT FIXES ========== */
+
+/* Fix for collapsing containers */
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* Fix for sidebar content overflow */
+.sidebar-section {
+  flex-shrink: 0;
+  min-width: 300px;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.vehicle-list, 
+.vehicle-details-panel {
+  flex: 1;
+  min-height: 0; /* Critical for Firefox flex overflow */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ========== LEAFLET MAP FIXES ========== */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  z-index: var(--z-index-base);
+  background: var(--bg-tertiary);
+}
+
+.leaflet-control-container {
+  z-index: var(--z-index-dropdown);
+}
+
+/* Fix for Leaflet icon loading */
+.leaflet-default-icon-path {
+  background-image: url(https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png);
+}
+
+/* ========== PAGE-SPECIFIC LAYOUTS ========== */
+
+/* LiveTracking page */
+.live-tracking {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.tracking-content {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-md);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.map-section {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  min-width: 0; /* Fix for flex child overflow */
+}
+
+/* RoutePlayback page */
+.route-playback {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.playback-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); /* Fix grid item overflow */
+  gap: var(--spacing-md);
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.playback-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  overflow: hidden;
+}
+
+/* ========== COMPONENT FIXES ========== */
+
+/* Card grid with proper wrapping */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+/* Dashboard grid with proper constraints */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  width: 100%;
+}
+
+/* Modal overlay fixes */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: var(--z-index-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+/* Button group alignment */
+.button-group {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Input fields consistency */
+input, select, textarea {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 100%;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-color: var(--primary-color);
+}
+
+/* Table responsiveness */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: var(--spacing-md);
+  }
+  
+  .main-content.collapsed {
+    margin-left: 0;
+  }
+  
+  .tracking-content {
+    flex-direction: column;
+  }
+  
+  .sidebar-section {
+    width: 100%;
+    min-width: 100%;
+    max-height: 400px;
+  }
+  
+  .map-section {
+    min-height: 300px;
+    flex: none;
+  }
+  
+  .playback-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  
+  .playback-controls {
+    max-height: 400px;
+  }
+  
+  .card-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar-section {
+    width: 350px;
+    min-width: 350px;
+  }
+  
+  .playback-content {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  
+  .main-content {
+    padding: var(--spacing-md);
+  }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1025px) {
+  .playback-content {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/* ========== ACCESSIBILITY & PERFORMANCE ========== */
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #000000;
+    --text-primary: #000000;
+  }
+  
+  .leaflet-container {
+    border: 2px solid #000000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .map-control-btn,
+  .control-btn,
+  .action-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  input, select, button {
+    font-size: 16px;
+  }
+}
+
+/* iOS Safari 100vh fix */
+@supports (-webkit-touch-callout: none) {
+  .live-tracking,
+  .route-playback {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Fix for Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-secondary);
+}
+
+/* Print styles */
+@media print {
+  .leaflet-container {
+    break-inside: avoid;
+    height: 500px !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 0;
+  }
+}
+
+/* Dark mode for Leaflet */
+@media (prefers-color-scheme: dark) {
+  .leaflet-layer,
+  .leaflet-control-zoom-in,
+  .leaflet-control-zoom-out,
+  .leaflet-control-attribution {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+  }
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), 
+       (min-resolution: 192dpi) {
+  .leaflet-tile {
+    image-rendering: crisp-edges;
+  }
+}
+
+/* ========== UTILITY CLASSES ========== */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+.text-sm { font-size: 14px; }
+.text-lg { font-size: 18px; }
+.font-medium { font-weight: 500; }
+.font-bold { font-weight: 700; }
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.min-h-0 { min-height: 0; }
+.min-w-0 { min-width: 0; }
+
+/* Loading states */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-index-modal);
+}
+
+/* Alert container */
+.alert-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--z-index-tooltip);
+  max-width: 400px;
+  width: 100%;
+}

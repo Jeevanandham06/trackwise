@@ -1,0 +1,394 @@
+/* ========== CSS VARIABLES - DESIGN SYSTEM ========== */
+
+:root {
+  /* ===== COLOR SYSTEM ===== */
+  
+  /* Primary Palette */
+  --primary-50: #E3F2FD;
+  --primary-100: #BBDEFB;
+  --primary-200: #90CAF9;
+  --primary-300: #64B5F6;
+  --primary-400: #42A5F5;
+  --primary-500: #2196F3;  /* Main Primary */
+  --primary-600: #1E88E5;
+  --primary-700: #1976D2;
+  --primary-800: #1565C0;
+  --primary-900: #0D47A1;
+  
+  /* Semantic Colors (Aliases) */
+  --color-primary: var(--primary-500);
+  --color-primary-light: var(--primary-300);
+  --color-primary-dark: var(--primary-700);
+  
+  /* Secondary Palette */
+  --secondary-50: #E8F5E9;
+  --secondary-100: #C8E6C9;
+  --secondary-200: #A5D6A7;
+  --secondary-300: #81C784;
+  --secondary-400: #66BB6A;
+  --secondary-500: #4CAF50;  /* Main Secondary */
+  --secondary-600: #43A047;
+  --secondary-700: #388E3C;
+  --secondary-800: #2E7D32;
+  --secondary-900: #1B5E20;
+  
+  --color-secondary: var(--secondary-500);
+  --color-secondary-light: var(--secondary-300);
+  --color-secondary-dark: var(--secondary-700);
+  
+  /* Warning Palette */
+  --warning-50: #FFF8E1;
+  --warning-100: #FFECB3;
+  --warning-200: #FFE082;
+  --warning-300: #FFD54F;
+  --warning-400: #FFCA28;
+  --warning-500: #FFC107;  /* Main Warning */
+  --warning-600: #FFB300;
+  --warning-700: #FFA000;
+  --warning-800: #FF8F00;
+  --warning-900: #FF6F00;
+  
+  --color-warning: var(--warning-500);
+  --color-warning-light: var(--warning-300);
+  --color-warning-dark: var(--warning-700);
+  
+  /* Danger Palette */
+  --danger-50: #FFEBEE;
+  --danger-100: #FFCDD2;
+  --danger-200: #EF9A9A;
+  --danger-300: #E57373;
+  --danger-400: #EF5350;
+  --danger-500: #F44336;  /* Main Danger */
+  --danger-600: #E53935;
+  --danger-700: #D32F2F;
+  --danger-800: #C62828;
+  --danger-900: #B71C1C;
+  
+  --color-danger: var(--danger-500);
+  --color-danger-light: var(--danger-300);
+  --color-danger-dark: var(--danger-700);
+  
+  /* Success Palette (Separate from Secondary) */
+  --success-50: #E8F5E9;
+  --success-100: #C8E6C9;
+  --success-200: #A5D6A7;
+  --success-300: #81C784;
+  --success-400: #66BB6A;
+  --success-500: #4CAF50;
+  --success-600: #43A047;
+  --success-700: #388E3C;
+  --success-800: #2E7D32;
+  --success-900: #1B5E20;
+  
+  --color-success: var(--success-500);
+  --color-success-light: var(--success-300);
+  --color-success-dark: var(--success-700);
+  
+  /* Info Palette */
+  --info-50: #E1F5FE;
+  --info-100: #B3E5FC;
+  --info-200: #81D4FA;
+  --info-300: #4FC3F7;
+  --info-400: #29B6F6;
+  --info-500: #03A9F4;
+  --info-600: #039BE5;
+  --info-700: #0288D1;
+  --info-800: #0277BD;
+  --info-900: #01579B;
+  
+  --color-info: var(--info-500);
+  --color-info-light: var(--info-300);
+  --color-info-dark: var(--info-700);
+  
+  /* Neutral Palette */
+  --gray-50: #FAFAFA;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-300: #E0E0E0;
+  --gray-400: #BDBDBD;
+  --gray-500: #9E9E9E;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+  
+  /* ===== SEMANTIC TEXT COLORS ===== */
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-disabled: var(--gray-400);
+  --text-inverse: #FFFFFF;
+  --text-on-primary: #FFFFFF;
+  --text-on-secondary: #FFFFFF;
+  --text-on-warning: #000000;
+  
+  /* ===== SEMANTIC BACKGROUND COLORS ===== */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: var(--gray-100);
+  --bg-tertiary: var(--gray-200);
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-inverse: var(--gray-900);
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+  
+  /* ===== BORDER COLORS ===== */
+  --border-color: var(--gray-300);
+  --border-light: var(--gray-200);
+  --border-dark: var(--gray-400);
+  --border-focus: var(--primary-500);
+  --border-error: var(--danger-500);
+  
+  /* ===== SHADOW SYSTEM ===== */
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --shadow-color-light: rgba(0, 0, 0, 0.05);
+  --shadow-color-dark: rgba(0, 0, 0, 0.15);
+  
+  --shadow-xs: 0 1px 2px var(--shadow-color);
+  --shadow-sm: 0 1px 3px var(--shadow-color), 0 1px 2px var(--shadow-color-light);
+  --shadow-md: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -1px var(--shadow-color-light);
+  --shadow-lg: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -2px var(--shadow-color-light);
+  --shadow-xl: 0 20px 25px -5px var(--shadow-color), 0 10px 10px -5px var(--shadow-color-light);
+  --shadow-2xl: 0 25px 50px -12px var(--shadow-color-dark);
+  --shadow-inner: inset 0 2px 4px 0 var(--shadow-color);
+  
+  /* ===== BORDER RADIUS ===== */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  
+  /* ===== SPACING SCALE ===== */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  
+  /* ===== TYPOGRAPHY ===== */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono: 'SF Mono', Monaco, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', 'Ubuntu Mono', monospace;
+  --font-family-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+  
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  --line-height-loose: 2;
+  
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  
+  /* ===== TRANSITIONS ===== */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* ===== Z-INDEX LAYERS ===== */
+  --z-index-negative: -1;
+  --z-index-base: 1;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+  --z-index-toast: 1080;
+  --z-index-max: 9999;
+  
+  /* ===== CONTAINER SIZES ===== */
+  --container-xs: 20rem;    /* 320px */
+  --container-sm: 24rem;    /* 384px */
+  --container-md: 28rem;    /* 448px */
+  --container-lg: 32rem;    /* 512px */
+  --container-xl: 36rem;    /* 576px */
+  --container-2xl: 42rem;   /* 672px */
+  --container-3xl: 48rem;   /* 768px */
+  --container-4xl: 56rem;   /* 896px */
+  --container-5xl: 64rem;   /* 1024px */
+  --container-6xl: 72rem;   /* 1152px */
+  --container-7xl: 80rem;   /* 1280px */
+  
+  /* ===== BREAKPOINTS ===== */
+  --breakpoint-xs: 0;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* ===== ANIMATION CURVES ===== */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ===== CHART COLORS ===== */
+  --chart-1: var(--primary-500);
+  --chart-2: var(--secondary-500);
+  --chart-3: var(--warning-500);
+  --chart-4: var(--danger-500);
+  --chart-5: #9C27B0;  /* Purple */
+  --chart-6: var(--info-500);
+  --chart-7: #8BC34A;  /* Light Green */
+  --chart-8: #FFC107;  /* Amber */
+  --chart-9: #795548;  /* Brown */
+  --chart-10: #607D8B; /* Blue Gray */
+}
+
+/* ===== DARK THEME ===== */
+[data-theme="dark"] {
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --text-tertiary: #808080;
+  --text-disabled: #606060;
+  --text-inverse: #000000;
+  
+  /* Background Colors */
+  --bg-primary: #121212;
+  --bg-secondary: #1E1E1E;
+  --bg-tertiary: #2D2D2D;
+  --bg-surface: #1E1E1E;
+  --bg-elevated: #252525;
+  --bg-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-color: #404040;
+  --border-light: #333333;
+  --border-dark: #505050;
+  
+  /* Shadow Colors */
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-color-light: rgba(0, 0, 0, 0.2);
+  --shadow-color-dark: rgba(0, 0, 0, 0.4);
+  
+  /* Chart Colors for Dark Mode */
+  --chart-1: #64B5F6;
+  --chart-2: #81C784;
+  --chart-3: #FFB74D;
+  --chart-4: #E57373;
+  --chart-5: #BA68C8;
+  --chart-6: #4DD0E1;
+  --chart-7: #AED581;
+  --chart-8: #FFD54F;
+  --chart-9: #A1887F;
+  --chart-10: #90A4AE;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  :root {
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FFFFFF;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --border-color: #CCCCCC;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+}
+
+/* ===== ACCESSIBILITY THEMES ===== */
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-500: #0057B8;
+    --secondary-500: #008000;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FFFFFF;
+    --border-color: #000000;
+    --border-width: 2px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition: 0ms;
+    --transition-slow: 0ms;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== FOCUS VISIBILITY ===== */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ===== BACKWARD COMPATIBILITY ALIASES ===== */
+/* For components that might use old variable names */
+.primary-color { color: var(--color-primary); }
+.secondary-color { color: var(--color-secondary); }
+.warning-color { color: var(--color-warning); }
+.danger-color { color: var(--color-danger); }
+.success-color { color: var(--color-success); }
+.info-color { color: var(--color-info); }
+
+/* ===== UTILITY CLASS GENERATORS ===== */
+/* These can be used with CSS-in-JS or build-time generators */
+
+/* Color Utilities */
+.color-primary { color: var(--color-primary); }
+.bg-primary { background-color: var(--color-primary); }
+.border-primary { border-color: var(--color-primary); }
+
+.color-secondary { color: var(--color-secondary); }
+.bg-secondary { background-color: var(--color-secondary); }
+
+.color-success { color: var(--color-success); }
+.bg-success { background-color: var(--color-success); }
+
+.color-warning { color: var(--color-warning); }
+.bg-warning { background-color: var(--color-warning); }
+
+.color-danger { color: var(--color-danger); }
+.bg-danger { background-color: var(--color-danger); }
+
+.color-info { color: var(--color-info); }
+.bg-info { background-color: var(--color-info); }
